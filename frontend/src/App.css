@@ -1,0 +1,72 @@
+/* ===== CSS Variables - Blue Grey Theme ===== */
+:root {
+  --theme-d5: #263238;
+  --theme-d4: #37474f;
+  --theme-d3: #455a64;
+  --theme-d2: #546e7a;
+  --theme-d1: #607d8b;
+  --theme: #78909c;
+  --theme-l1: #90a4ae;
+  --theme-l2: #b0bec5;
+  --theme-l3: #cfd8dc;
+  --theme-l4: #eceff1;
+  --theme-l5: #f5f7f8;
+
+  --white: #ffffff;
+  --text-primary: #263238;
+  --text-secondary: #546e7a;
+  --text-muted: #90a4ae;
+
+  --success: #4caf50;
+  --danger: #f44336;
+  --warning: #ff9800;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.12);
+
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  background-color: var(--theme-l5);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Utility Classes ===== */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}

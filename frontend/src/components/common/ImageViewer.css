@@ -1,0 +1,349 @@
+/* ===== Image Viewer Modal ===== */
+.image-viewer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.image-viewer-container {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  animation: zoomIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== 画框效果 ===== */
+.image-frame {
+  position: relative;
+  background: linear-gradient(135deg, #f5e6d3 0%, #e8d4c0 50%, #d4c4b0 100%);
+  border: 8px solid #c9a86c;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 
+    /* 外框阴影 */
+    0 0 0 4px #b8956a,
+    0 0 0 8px #a68550,
+    /* 立体感 */
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    /* 内部光泽 */
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.image-frame::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, 
+    rgba(255, 215, 0, 0.3) 0%, 
+    rgba(255, 215, 0, 0.1) 50%,
+    rgba(255, 215, 0, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+.image-frame-inner {
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 
+    inset 0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.05);
+}
+
+.image-frame-inner img {
+  display: block;
+  max-width: 75vw;
+  max-height: 70vh;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* ===== 装饰角 ===== */
+.frame-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+
+.frame-corner::before,
+.frame-corner::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.frame-corner.top-left {
+  top: -12px;
+  left: -12px;
+}
+.frame-corner.top-left::before {
+  top: 8px;
+  left: 0;
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+}
+.frame-corner.top-left::after {
+  top: 0;
+  left: 8px;
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+}
+
+.frame-corner.top-right {
+  top: -12px;
+  right: -12px;
+}
+.frame-corner.top-right::before {
+  top: 8px;
+  right: 0;
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+}
+.frame-corner.top-right::after {
+  top: 0;
+  right: 8px;
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+}
+
+.frame-corner.bottom-left {
+  bottom: -12px;
+  left: -12px;
+}
+.frame-corner.bottom-left::before {
+  bottom: 8px;
+  left: 0;
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+}
+.frame-corner.bottom-left::after {
+  bottom: 0;
+  left: 8px;
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+}
+
+.frame-corner.bottom-right {
+  bottom: -12px;
+  right: -12px;
+}
+.frame-corner.bottom-right::before {
+  bottom: 8px;
+  right: 0;
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+}
+.frame-corner.bottom-right::after {
+  bottom: 0;
+  right: 8px;
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+}
+
+/* ===== 关闭按钮 ===== */
+.image-viewer-close {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.image-viewer-close:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.5);
+}
+
+/* ===== 导航按钮 ===== */
+.image-viewer-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.image-viewer-nav:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.image-viewer-nav.prev {
+  left: -70px;
+}
+
+.image-viewer-nav.next {
+  right: -70px;
+}
+
+/* ===== 指示器 ===== */
+.image-viewer-indicators {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.indicator:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.indicator.active {
+  background: #ffd700;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  transform: scale(1.2);
+}
+
+/* ===== 奖励标签 ===== */
+.award-ribbon {
+  position: absolute;
+  top: 20px;
+  left: -15px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffb800 100%);
+  color: #5c4813;
+  padding: 8px 20px 8px 25px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 0 4px 4px 0;
+  box-shadow: 
+    0 4px 12px rgba(255, 184, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: rotate(-5deg);
+  animation: ribbonFloat 3s ease-in-out infinite;
+}
+
+.award-ribbon::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  border-left: 15px solid transparent;
+  border-top: 8px solid #b8860b;
+}
+
+.award-ribbon span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@keyframes ribbonFloat {
+  0%, 100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-5deg) translateY(-3px);
+  }
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .image-frame {
+    padding: 16px;
+    border-width: 6px;
+  }
+
+  .image-frame-inner img {
+    max-width: 85vw;
+    max-height: 60vh;
+  }
+
+  .image-viewer-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .image-viewer-nav.prev {
+    left: -50px;
+  }
+
+  .image-viewer-nav.next {
+    right: -50px;
+  }
+
+  .frame-corner {
+    display: none;
+  }
+
+  .award-ribbon {
+    font-size: 12px;
+    padding: 6px 16px 6px 20px;
+  }
+}
+

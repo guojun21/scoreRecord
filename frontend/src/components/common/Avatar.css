@@ -1,0 +1,38 @@
+/* ===== Avatar Component ===== */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--theme-d1), var(--theme));
+  color: var(--white);
+  font-weight: 600;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* Sizes */
+.avatar-small {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.avatar-medium {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
+.avatar-large {
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+}
+
+.avatar-xlarge {
+  width: 80px;
+  height: 80px;
+  font-size: 28px;
+}
+

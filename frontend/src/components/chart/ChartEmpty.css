@@ -1,0 +1,22 @@
+/* ===== Chart Empty Component ===== */
+.chart-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  min-height: 200px;
+}
+
+.chart-empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.chart-empty-message {
+  margin: 0;
+  font-size: 14px;
+}
+

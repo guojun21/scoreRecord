@@ -1,0 +1,52 @@
+/* ===== Badge Component ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Sizes */
+.badge-small {
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+.badge-medium {
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.badge-large {
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+/* Variants */
+.badge-default {
+  background: var(--theme-l4);
+  color: var(--text-secondary);
+}
+
+.badge-primary {
+  background: var(--theme-d1);
+  color: var(--white);
+}
+
+.badge-success {
+  background: #e8f5e9;
+  color: var(--success);
+}
+
+.badge-danger {
+  background: #ffebee;
+  color: var(--danger);
+}
+
+.badge-warning {
+  background: #fff3e0;
+  color: var(--warning);
+}
+

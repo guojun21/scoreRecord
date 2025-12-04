@@ -1,0 +1,50 @@
+/* ===== Grid Layout Component ===== */
+.grid-row {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: 24px;
+}
+
+.col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.col-middle {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .grid-row {
+    grid-template-columns: 260px 1fr 280px;
+  }
+}
+
+@media (max-width: 992px) {
+  .grid-row {
+    grid-template-columns: 1fr;
+  }
+
+  .col-left {
+    order: 1;
+  }
+
+  .col-middle {
+    order: 2;
+  }
+
+  .col-right {
+    order: 3;
+  }
+}
+

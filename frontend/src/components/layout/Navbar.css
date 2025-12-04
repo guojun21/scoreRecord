@@ -1,0 +1,56 @@
+/* ===== Navbar Component ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, var(--theme-d2), var(--theme-d4));
+  box-shadow: var(--shadow-md);
+}
+
+.navbar-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-icon {
+  font-size: 24px;
+}
+
+.navbar-title {
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.navbar-info {
+  color: var(--theme-l3);
+  font-size: 14px;
+}
+
+.navbar-date {
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .navbar-info {
+    display: none;
+  }
+
+  .navbar-title {
+    font-size: 16px;
+  }
+}
+

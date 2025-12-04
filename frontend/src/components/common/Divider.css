@@ -1,0 +1,14 @@
+/* ===== Divider Component ===== */
+.divider {
+  border: none;
+  border-top: 1px solid var(--theme-l4);
+  margin: 12px 0;
+}
+
+.divider-vertical {
+  border-top: none;
+  border-left: 1px solid var(--theme-l4);
+  height: 100%;
+  margin: 0 12px;
+}
+

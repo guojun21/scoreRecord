@@ -1,0 +1,44 @@
+/* ===== Trend Bar Component ===== */
+.trend-bar-container {
+  padding-top: 16px;
+  border-top: 1px solid var(--theme-l4);
+}
+
+.trend-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.trend-bar-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.trend-bar-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trend-bar-value.positive {
+  color: var(--success);
+}
+
+.trend-bar-value.negative {
+  color: var(--danger);
+}
+
+.trend-bar-track {
+  height: 6px;
+  background: var(--theme-l4);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.trend-bar-progress {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease-out;
+}
+

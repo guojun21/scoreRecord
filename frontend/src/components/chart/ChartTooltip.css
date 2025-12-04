@@ -1,0 +1,43 @@
+/* ===== Chart Tooltip Component ===== */
+.chart-tooltip {
+  background: var(--white);
+  border: 1px solid var(--theme-l3);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-md);
+  min-width: 150px;
+}
+
+.chart-tooltip-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 8px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--theme-l4);
+}
+
+.chart-tooltip-score {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.chart-tooltip-score .positive {
+  color: var(--success);
+}
+
+.chart-tooltip-score .negative {
+  color: var(--danger);
+}
+
+.chart-tooltip-content {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 8px 0 0 0;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+

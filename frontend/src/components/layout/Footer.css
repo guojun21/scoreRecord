@@ -1,0 +1,14 @@
+/* ===== Footer Component ===== */
+.footer {
+  background: var(--theme-d3);
+  color: var(--theme-l3);
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+.footer p {
+  margin: 0;
+}
+

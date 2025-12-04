@@ -1,0 +1,55 @@
+/* ===== Stats Card Component ===== */
+.stats-card {
+  animation: statsFadeIn 0.5s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+@keyframes statsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.stats-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 20px 0;
+}
+
+.stats-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .stats-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-card-grid .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .stats-card-grid .stat-item-label {
+    margin-top: 0;
+  }
+}
+

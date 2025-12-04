@@ -1,0 +1,9 @@
+/* ===== Add Leader Modal Component ===== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+

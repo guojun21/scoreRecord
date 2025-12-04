@@ -1,0 +1,50 @@
+/* ===== Score Display Component ===== */
+.score-display-card {
+  animation: scoreCardPulse 0.5s ease-out;
+}
+
+@keyframes scoreCardPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.score-display-title {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin: 0 0 8px 0;
+}
+
+.score-display-value {
+  font-size: 56px;
+  font-weight: 700;
+  margin: 16px 0;
+  transition: all 0.3s ease;
+  line-height: 1;
+}
+
+.score-display-value.positive {
+  color: var(--success);
+  text-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.score-display-value.negative {
+  color: var(--danger);
+  text-shadow: 0 2px 8px rgba(244, 67, 54, 0.3);
+}
+
+.score-display-leader {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
+}
+

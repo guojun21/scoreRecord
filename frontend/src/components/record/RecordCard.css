@@ -1,0 +1,475 @@
+/* ===== Record Card Component ===== */
+.record-card {
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.record-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.record-card.animate {
+  animation: recordFadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes recordFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.record-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.record-card-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.record-card-date.editable {
+  cursor: pointer;
+}
+
+.record-card-date.editable:hover {
+  background: var(--theme-l5);
+  color: var(--theme-d1);
+}
+
+.record-card-date.editable:hover .record-card-edit-hint {
+  opacity: 1;
+}
+
+.record-card-date-icon {
+  font-size: 16px;
+}
+
+.record-card-date-text {
+  font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+}
+
+.record-card-edit-hint {
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  margin-left: 4px;
+}
+
+/* 时间编辑模式 */
+.record-card-date-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.record-date-input {
+  padding: 6px 10px;
+  border: 2px solid var(--theme-d1);
+  border-radius: 6px;
+  font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--white);
+  outline: none;
+  transition: all 0.2s ease;
+  min-width: 200px;
+}
+
+.record-date-input:focus {
+  box-shadow: 0 0 0 3px rgba(96, 125, 139, 0.2);
+}
+
+.record-date-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.record-date-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.record-date-btn.save {
+  background: #4caf50;
+  color: white;
+}
+
+.record-date-btn.save:hover {
+  background: #43a047;
+  transform: scale(1.05);
+}
+
+.record-date-btn.cancel {
+  background: var(--theme-l4);
+  color: var(--text-secondary);
+}
+
+.record-date-btn.cancel:hover {
+  background: var(--theme-l3);
+  transform: scale(1.05);
+}
+
+.record-card-content {
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.record-card-footer {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.record-card-total {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--theme-l5);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.record-card-total strong {
+  color: var(--text-secondary);
+}
+
+/* 可点击的卡片 */
+.record-card.clickable {
+  cursor: pointer;
+}
+
+.record-card.clickable:hover {
+  border-color: var(--theme-d1);
+}
+
+/* 编辑模式 */
+.record-card.editing {
+  border: 2px solid var(--theme-d1);
+  background: linear-gradient(135deg, var(--white) 0%, var(--theme-l5) 100%);
+}
+
+.record-card-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.record-edit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.record-edit-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.record-edit-input {
+  padding: 10px 12px;
+  border: 2px solid var(--theme-l3);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--white);
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.record-edit-input:focus {
+  border-color: var(--theme-d1);
+  box-shadow: 0 0 0 3px rgba(96, 125, 139, 0.15);
+}
+
+.record-edit-input.score-input {
+  max-width: 150px;
+  font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+  font-weight: 600;
+}
+
+.record-edit-textarea {
+  padding: 10px 12px;
+  border: 2px solid var(--theme-l3);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--white);
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+.record-edit-textarea:focus {
+  border-color: var(--theme-d1);
+  box-shadow: 0 0 0 3px rgba(96, 125, 139, 0.15);
+}
+
+.record-edit-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.record-edit-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.record-edit-btn.save {
+  background: linear-gradient(135deg, #4caf50 0%, #43a047 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.record-edit-btn.save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.record-edit-btn.cancel {
+  background: var(--theme-l4);
+  color: var(--text-secondary);
+}
+
+.record-edit-btn.cancel:hover {
+  background: var(--theme-l3);
+}
+
+/* ===== 图片预览区域 ===== */
+.record-images-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--theme-l5) 0%, #f5f0e8 100%);
+  border-radius: 12px;
+  border: 1px solid var(--theme-l4);
+}
+
+.record-image-thumb {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.record-image-thumb:hover {
+  transform: scale(1.08);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.15),
+    0 0 0 3px rgba(255, 215, 0, 0.3);
+}
+
+.record-image-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.record-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.record-image-thumb:hover .record-image-overlay {
+  opacity: 1;
+}
+
+.record-image-overlay span {
+  font-size: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* ===== 编辑模式图片区域 ===== */
+.record-edit-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  background: var(--theme-l5);
+  border-radius: 10px;
+  min-height: 80px;
+}
+
+.record-edit-image-item {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.record-edit-image-item.new {
+  box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
+  border: 2px solid #4caf50;
+}
+
+.record-edit-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.record-edit-image-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(244, 67, 54, 0.9);
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.record-edit-image-item:hover .record-edit-image-remove {
+  opacity: 1;
+}
+
+.record-edit-image-remove:hover {
+  background: #f44336;
+  transform: scale(1.1);
+}
+
+.new-badge {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  padding: 1px 5px;
+  background: #4caf50;
+  color: white;
+  font-size: 9px;
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.record-edit-image-add {
+  width: 70px;
+  height: 70px;
+  border: 2px dashed var(--theme-l3);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--text-muted);
+}
+
+.record-edit-image-add:hover {
+  border-color: var(--theme-d1);
+  background: var(--white);
+  color: var(--theme-d1);
+}
+
+.record-edit-image-add span:first-child {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.record-edit-image-add .add-hint {
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.record-edit-image-tip {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .record-card-header {
+    flex-wrap: wrap;
+  }
+
+  .record-card-date-edit {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .record-date-input {
+    width: 100%;
+    min-width: unset;
+  }
+  
+  .record-edit-input.score-input {
+    max-width: 100%;
+  }
+  
+  .record-edit-actions {
+    flex-direction: column;
+  }
+  
+  .record-edit-btn {
+    justify-content: center;
+  }
+}
+

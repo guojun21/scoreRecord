@@ -1,0 +1,59 @@
+/* ===== Input Component ===== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.input {
+  padding: 10px 14px;
+  border: 1px solid var(--theme-l3);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--white);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--theme-d1);
+  box-shadow: 0 0 0 3px rgba(96, 125, 139, 0.15);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-error {
+  border-color: var(--danger);
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.15);
+}
+
+.input-error-text {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--danger);
+}
+
+/* Input Sizes */
+.input-small {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.input-large {
+  padding: 14px 18px;
+  font-size: 16px;
+}
+
