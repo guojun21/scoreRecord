@@ -5,7 +5,7 @@ import {
   Navbar,
   Footer,
   PageContainer,
-  GridLayout,
+  Dashboard,
   // Leader
   ScoreDisplay,
   LeaderListCard,
@@ -22,6 +22,10 @@ import {
 } from './components';
 import './App.css';
 
+
+// localStorage key
+const LAYOUT_STORAGE_KEY = 'scoreRecord_gridLayout';
+
 function App() {
   // State
   const [leaders, setLeaders] = useState([]);
@@ -29,6 +33,22 @@ function App() {
   const [records, setRecords] = useState([]);
   const [currentTotal, setCurrentTotal] = useState(0);
   const [isAddingLeader, setIsAddingLeader] = useState(false);
+  const [savedLayout, setSavedLayout] = useState(null);
+
+  // 从 localStorage 加载布局
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(LAYOUT_STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setSavedLayout(parsed);
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to load layout from localStorage:', e);
+    }
+  }, []);
 
   // Effects
   useEffect(() => {
@@ -124,52 +144,96 @@ function App() {
     }
   };
 
+  // 布局变化处理
+  const handleLayoutChange = (newLayout) => {
+    try {
+      localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(newLayout));
+      setSavedLayout(newLayout);
+    } catch (e) {
+      console.warn('Failed to save layout to localStorage:', e);
+    }
+  };
+
   // Computed
   const activeLeader = leaders.find((l) => l.id === activeLeaderId);
+
+  // Dashboard items 配置 - 直接定义，不使用 useMemo
+  const dashboardItems = [
+    {
+      id: 'score-display',
+      x: 0, y: 0, w: 3, h: 2, minW: 2, minH: 2,
+      content: (
+        <ScoreDisplay
+          score={currentTotal}
+          leaderName={activeLeader?.name}
+        />
+      ),
+    },
+    {
+      id: 'leader-list',
+      x: 0, y: 2, w: 3, h: 4, minW: 2, minH: 3,
+      content: (
+        <LeaderListCard
+          leaders={leaders}
+          activeLeaderId={activeLeaderId}
+          onSelectLeader={setActiveLeaderId}
+          onAddLeader={() => setIsAddingLeader(true)}
+        />
+      ),
+    },
+    ...(activeLeaderId ? [{
+      id: 'leader-actions',
+      x: 0, y: 6, w: 3, h: 1, minW: 2, minH: 1,
+      content: <LeaderActions onDelete={handleDeleteLeader} />,
+    }] : []),
+    {
+      id: 'record-form',
+      x: 3, y: 0, w: 5, h: 3, minW: 3, minH: 2,
+      content: (
+        <RecordForm
+          onSubmit={handleAddRecord}
+          disabled={!activeLeaderId}
+        />
+      ),
+    },
+    {
+      id: 'record-list',
+      x: 3, y: 3, w: 5, h: 5, minW: 3, minH: 3,
+      content: (
+        <RecordList
+          records={records}
+          hasActiveLeader={!!activeLeaderId}
+          onUpdateRecord={handleUpdateRecord}
+        />
+      ),
+    },
+    {
+      id: 'score-chart',
+      x: 8, y: 0, w: 4, h: 3, minW: 3, minH: 2,
+      content: <ScoreChart records={records} />,
+    },
+    {
+      id: 'stats-card',
+      x: 8, y: 3, w: 4, h: 3, minW: 2, minH: 2,
+      content: <StatsCard records={records} />,
+    },
+    {
+      id: 'tips-card',
+      x: 8, y: 6, w: 4, h: 2, minW: 2, minH: 1,
+      content: <TipsCard />,
+    },
+  ];
 
   return (
     <div className="app">
       <Navbar />
 
       <PageContainer>
-        <GridLayout>
-          {/* Left Column */}
-          <GridLayout.LeftColumn>
-            <ScoreDisplay
-              score={currentTotal}
-              leaderName={activeLeader?.name}
-            />
-            <LeaderListCard
-              leaders={leaders}
-              activeLeaderId={activeLeaderId}
-              onSelectLeader={setActiveLeaderId}
-              onAddLeader={() => setIsAddingLeader(true)}
-            />
-            {activeLeaderId && (
-              <LeaderActions onDelete={handleDeleteLeader} />
-            )}
-          </GridLayout.LeftColumn>
-
-          {/* Middle Column */}
-          <GridLayout.MiddleColumn>
-            <RecordForm
-              onSubmit={handleAddRecord}
-              disabled={!activeLeaderId}
-            />
-            <RecordList
-              records={records}
-              hasActiveLeader={!!activeLeaderId}
-              onUpdateRecord={handleUpdateRecord}
-            />
-          </GridLayout.MiddleColumn>
-
-          {/* Right Column */}
-          <GridLayout.RightColumn>
-            <ScoreChart records={records} />
-            <StatsCard records={records} />
-            <TipsCard />
-          </GridLayout.RightColumn>
-        </GridLayout>
+        <Dashboard
+          items={dashboardItems}
+          onLayoutChange={handleLayoutChange}
+          savedLayout={savedLayout}
+        />
       </PageContainer>
 
       <Footer />

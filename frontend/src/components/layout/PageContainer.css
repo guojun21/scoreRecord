@@ -1,9 +1,11 @@
 /* ===== Page Container Component ===== */
 .page-container {
+  width: 100%;
   max-width: 1400px;
   margin: 80px auto 0;
   padding: 24px;
   flex: 1;
+  box-sizing: border-box;
 }
 
 @media (max-width: 600px) {

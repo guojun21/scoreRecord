@@ -17,6 +17,7 @@ export {
   Footer,
   PageContainer,
   GridLayout,
+  Dashboard,
 } from './layout';
 
 // Leader Components

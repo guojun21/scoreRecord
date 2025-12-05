@@ -14,16 +14,11 @@ release
 *.zip
 *.blockmap
 
-# Backend (已移除，保留规则以防万一)
+# Binary files
 *.exe
-*.exe~
 *.dll
 *.so
 *.dylib
-*.test
-*.out
-go.work
-backend/
 
 # Logs
 *.log

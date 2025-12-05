@@ -17,9 +17,7 @@ SQLite (data.db)
 ```
 scoreRecord/
 ├── backend/
-│   ├── db.cjs        # Node.js 数据库服务层（新）
-│   ├── main.go       # 旧的 Go 后端（保留但不使用）
-│   └── ...
+│   └── db.cjs        # Node.js 数据库服务层
 ├── frontend/
 │   ├── main.cjs      # Electron 主进程
 │   ├── preload.cjs   # 预加载脚本
