@@ -14,7 +14,7 @@ release
 *.zip
 *.blockmap
 
-# Backend
+# Backend (已移除，保留规则以防万一)
 *.exe
 *.exe~
 *.dll
@@ -23,6 +23,7 @@ release
 *.test
 *.out
 go.work
+backend/
 
 # Logs
 *.log

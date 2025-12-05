@@ -1,0 +1,147 @@
+/* ===== GridStack Dashboard 布局 ===== */
+
+/* GridStack 容器 */
+.grid-stack {
+  background: transparent;
+  width: 100%;
+  min-height: 800px;
+}
+
+/* GridStack 项目 */
+.grid-stack-item {
+  /* GridStack 会自动设置 position: absolute */
+}
+
+/* 卡片内容容器 */
+.grid-stack-item-content.card-container {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  height: 100%;
+  width: 100%;
+}
+
+.grid-stack-item-content.card-container:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* 拖拽时的样式 */
+.grid-stack-item.ui-draggable-dragging .grid-stack-item-content.card-container {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  transform: scale(1.02);
+  cursor: grabbing;
+}
+
+/* 调整大小时的样式 */
+.grid-stack-item.ui-resizable-resizing .grid-stack-item-content.card-container {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 覆盖 GridStack 默认样式 */
+.grid-stack > .grid-stack-item > .grid-stack-item-content {
+  left: 6px !important;
+  right: 6px !important;
+  top: 6px !important;
+  bottom: 6px !important;
+}
+
+/* 拖动时的占位符样式 */
+.grid-stack-placeholder > .placeholder-content {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  border: 2px dashed #3b82f6 !important;
+  border-radius: 16px;
+}
+
+/* 组件内部样式调整，使其充满卡片 */
+.grid-stack-item-content .card,
+.grid-stack-item-content .score-display,
+.grid-stack-item-content .leader-list-card,
+.grid-stack-item-content .leader-actions,
+.grid-stack-item-content .record-form,
+.grid-stack-item-content .record-list,
+.grid-stack-item-content .score-chart,
+.grid-stack-item-content .stats-card,
+.grid-stack-item-content .tips-card {
+  height: 100%;
+  width: 100%;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+  border: none !important;
+  overflow: auto;
+}
+
+/* 拖拽手柄样式 - 卡片顶部可拖拽 */
+.grid-stack-item-content.card-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+.grid-stack-item-content.card-container:hover::before {
+  opacity: 1;
+}
+
+/* 调整大小手柄样式 */
+.grid-stack-item > .ui-resizable-se {
+  background: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  right: 8px !important;
+  bottom: 8px !important;
+}
+
+.grid-stack-item > .ui-resizable-se::before {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid rgba(0, 0, 0, 0.2);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 2px 0;
+  transition: border-color 0.2s ease;
+}
+
+.grid-stack-item:hover > .ui-resizable-se::before {
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* 确保内部滚动正常 */
+.grid-stack-item-content .record-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* 图表容器 */
+.grid-stack-item-content .chart-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 响应式调整 */
+@media (max-width: 992px) {
+  .grid-stack {
+    min-height: auto;
+  }
+}
+

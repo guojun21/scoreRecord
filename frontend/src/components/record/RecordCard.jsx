@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, Badge, Divider, ImageViewer } from '../common';
+import { api } from '../../api';
 import './RecordCard.css';
-
-const API_BASE = 'http://localhost:58231/api';
 
 // 格式化显示时间（友好格式）
 const formatDisplayDateTime = (dateTimeStr) => {
@@ -64,9 +63,29 @@ const RecordCard = ({ record, index = 0, onUpdateRecord }) => {
   const [newImages, setNewImages] = useState([]); // 新上传的 base64 图片
   const [viewerOpen, setViewerOpen] = useState(false);
   const [viewerIndex, setViewerIndex] = useState(0);
+  const [imageUrls, setImageUrls] = useState({}); // 缓存图片 URL
   const fileInputRef = useRef(null);
   const isPositive = record.score_change >= 0;
   const images = parseImages(record.images);
+
+  // 加载图片 URL
+  useEffect(() => {
+    const loadImageUrls = async () => {
+      const urls = {};
+      for (const img of images) {
+        if (!imageUrls[img]) {
+          const url = await api.getImageUrl(img);
+          if (url) {
+            urls[img] = url;
+          }
+        }
+      }
+      if (Object.keys(urls).length > 0) {
+        setImageUrls(prev => ({ ...prev, ...urls }));
+      }
+    };
+    loadImageUrls();
+  }, [images.join(',')]);
 
   // 当 record 变化时，同步更新编辑状态
   useEffect(() => {
@@ -100,9 +119,9 @@ const RecordCard = ({ record, index = 0, onUpdateRecord }) => {
     setViewerOpen(true);
   };
 
-  // 获取图片 URL
+  // 获取图片 URL（从缓存或返回占位）
   const getImageUrl = (imageName) => {
-    return `${API_BASE}/images/${imageName}`;
+    return imageUrls[imageName] || '';
   };
 
   const handleSave = async () => {
@@ -132,14 +151,9 @@ const RecordCard = ({ record, index = 0, onUpdateRecord }) => {
         const uploadedNames = [];
         for (const base64 of newImages) {
           try {
-            const res = await fetch(`${API_BASE}/images`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ image: base64 }),
-            });
-            const data = await res.json();
-            if (data.filename) {
-              uploadedNames.push(data.filename);
+            const result = await api.uploadImage(base64);
+            if (result.filename) {
+              uploadedNames.push(result.filename);
             }
           } catch (err) {
             console.error('Failed to upload image', err);
@@ -400,7 +414,7 @@ const RecordCard = ({ record, index = 0, onUpdateRecord }) => {
       {/* 图片查看器弹窗 */}
       {viewerOpen && (
         <ImageViewer
-          images={images}
+          images={images.map(img => imageUrls[img] || img)}
           initialIndex={viewerIndex}
           onClose={() => setViewerOpen(false)}
         />
@@ -410,4 +424,3 @@ const RecordCard = ({ record, index = 0, onUpdateRecord }) => {
 };
 
 export default RecordCard;
-

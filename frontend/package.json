@@ -2,7 +2,7 @@
   "name": "score-record",
   "productName": "ScoreRecord",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "main": "main.cjs",
   "scripts": {
@@ -10,15 +10,15 @@
     "dev:vite": "vite --port 5173 --strictPort",
     "electron": "electron .",
     "build": "vite build",
-    "build:backend": "cd ../backend && GOOS=darwin GOARCH=arm64 go build -o ../frontend/dist/score-record-backend main.go",
-    "build:backend:intel": "cd ../backend && GOOS=darwin GOARCH=amd64 go build -o ../frontend/dist/score-record-backend main.go",
-    "pack": "npm run build && npm run build:backend && electron-builder",
-    "pack:intel": "npm run build && npm run build:backend:intel && electron-builder --mac --x64",
+    "pack": "npm run build && electron-builder",
+    "pack:intel": "npm run build && electron-builder --mac --x64",
+    "pack:universal": "npm run build && electron-builder --mac --universal",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
   "dependencies": {
-    "axios": "^1.13.2",
+    "better-sqlite3": "^12.5.0",
+    "gridstack": "^12.3.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "recharts": "^3.5.0"
@@ -30,6 +30,7 @@
     "concurrently": "^8.2.2",
     "electron": "^22.3.27",
     "electron-builder": "^26.0.12",
+    "electron-rebuild": "^3.2.9",
     "eslint": "^8.45.0",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",
@@ -45,21 +46,26 @@
       "target": [
         {
           "target": "dmg",
-          "arch": ["arm64"]
+          "arch": [
+            "arm64"
+          ]
         }
       ]
     },
     "files": [
       "dist/**/*",
       "main.cjs",
+      "preload.cjs",
       "package.json"
     ],
-    "extraResources": [
+    "extraFiles": [
       {
-        "from": "dist/score-record-backend",
-        "to": "score-record-backend",
-        "filter": ["**/*"]
+        "from": "../backend/db.cjs",
+        "to": "backend/db.cjs"
       }
+    ],
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*"
     ],
     "directories": {
       "output": "release"

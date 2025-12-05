@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './ImageViewer.css';
 
-const API_BASE = 'http://localhost:58231/api';
-
 const ImageViewer = ({ images, initialIndex = 0, onClose }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
@@ -26,13 +24,9 @@ const ImageViewer = ({ images, initialIndex = 0, onClose }) => {
     };
   }, [images.length, onClose]);
 
+  // 图片已经是 URL 或 base64，直接使用
   const getImageUrl = (image) => {
-    // 如果是 base64，直接返回
-    if (image.startsWith('data:')) {
-      return image;
-    }
-    // 否则是文件名，构建 API URL
-    return `${API_BASE}/images/${image}`;
+    return image;
   };
 
   const handlePrev = (e) => {
@@ -105,4 +99,3 @@ const ImageViewer = ({ images, initialIndex = 0, onClose }) => {
 };
 
 export default ImageViewer;
-

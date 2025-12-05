@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { api } from './api';
 import {
   // Layout
   Navbar,
@@ -21,8 +21,6 @@ import {
   TipsCard,
 } from './components';
 import './App.css';
-
-const API_BASE = 'http://localhost:58231/api';
 
 function App() {
   // State
@@ -49,11 +47,11 @@ function App() {
   // API Calls
   const fetchLeaders = async () => {
     try {
-      const res = await axios.get(`${API_BASE}/leaders`);
-      setLeaders(res.data || []);
-      if (!activeLeaderId && res.data && res.data.length > 0) {
-        setActiveLeaderId(res.data[0].id);
-      } else if (res.data && res.data.length === 0) {
+      const data = await api.getLeaders();
+      setLeaders(data || []);
+      if (!activeLeaderId && data && data.length > 0) {
+        setActiveLeaderId(data[0].id);
+      } else if (data && data.length === 0) {
         setActiveLeaderId(null);
       }
     } catch (err) {
@@ -63,11 +61,9 @@ function App() {
 
   const fetchRecords = async (leaderId) => {
     try {
-      const res = await axios.get(`${API_BASE}/records`, {
-        params: { leader_id: leaderId },
-      });
-      setRecords(res.data.records || []);
-      setCurrentTotal(res.data.current_total_score || 0);
+      const data = await api.getRecords(leaderId);
+      setRecords(data.records || []);
+      setCurrentTotal(data.current_total_score || 0);
     } catch (err) {
       console.error('Failed to fetch records', err);
     }
@@ -76,9 +72,9 @@ function App() {
   // Handlers
   const handleCreateLeader = async ({ name, position }) => {
     try {
-      const res = await axios.post(`${API_BASE}/leaders`, { name, position });
+      const data = await api.createLeader(name, position);
       fetchLeaders();
-      setActiveLeaderId(res.data.id);
+      setActiveLeaderId(data.id);
       setIsAddingLeader(false);
     } catch (err) {
       console.error('Failed to create leader', err);
@@ -90,7 +86,7 @@ function App() {
     if (!confirm('确定要移除该领导吗？(数据将保留)')) return;
 
     try {
-      await axios.delete(`${API_BASE}/leaders/${activeLeaderId}`);
+      await api.deleteLeader(activeLeaderId);
       const remaining = leaders.filter((l) => l.id !== activeLeaderId);
       setLeaders(remaining);
       setActiveLeaderId(remaining.length > 0 ? remaining[0].id : null);
@@ -103,8 +99,8 @@ function App() {
     if (!activeLeaderId) return;
     
     try {
-      await axios.post(`${API_BASE}/records`, {
-        leader_id: activeLeaderId,
+      await api.createRecord({
+        leaderId: activeLeaderId,
         date,
         content,
         score,
@@ -120,7 +116,7 @@ function App() {
     if (!activeLeaderId) return;
     
     try {
-      await axios.put(`${API_BASE}/records/${recordId}`, updates);
+      await api.updateRecord(recordId, updates);
       fetchRecords(activeLeaderId);
     } catch (err) {
       console.error('Failed to update record', err);
