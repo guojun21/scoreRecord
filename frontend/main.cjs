@@ -1,14 +1,24 @@
 const { app, BrowserWindow, ipcMain, protocol } = require('electron');
 const path = require('path');
-const DatabaseService = require('../backend/db.cjs');
+
+// 动态加载 db.cjs，支持开发和生产环境
+let DatabaseService;
+if (app.isPackaged) {
+  // 生产环境：从 app.asar 内部加载（backend/ 已包含在打包文件中）
+  DatabaseService = require(path.join(__dirname, 'backend', 'db.cjs'));
+} else {
+  // 开发环境：从项目根目录加载
+  DatabaseService = require('../backend/db.cjs');
+}
 
 let mainWindow;
 let dbService;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 1200,
-    height: 800,
+    width: 1400,
+    height: 900,
+    title: '领导印象分记录系统',
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -22,7 +32,13 @@ function createWindow() {
     mainWindow.loadURL('http://localhost:5173');
     mainWindow.webContents.openDevTools();
   } else {
-    mainWindow.loadFile(path.join(__dirname, 'dist/index.html'));
+    const indexPath = path.join(__dirname, 'dist', 'index.html');
+    console.log('Loading:', indexPath);
+    mainWindow.loadFile(indexPath).catch(err => {
+      console.error('Failed to load index.html:', err);
+    });
+    // 打开开发者工具以便调试
+    mainWindow.webContents.openDevTools();
   }
 
   mainWindow.on('closed', function () {
@@ -31,10 +47,16 @@ function createWindow() {
 }
 
 function setupDatabase() {
-  // 使用 Electron 的 userData 路径
-  const userDataPath = app.getPath('home');
-  const appSupportPath = path.join(userDataPath, 'Library', 'Application Support');
-  dbService = new DatabaseService(appSupportPath);
+  try {
+    // 使用 Electron 的 userData 路径
+    const userDataPath = app.getPath('home');
+    const appSupportPath = path.join(userDataPath, 'Library', 'Application Support');
+    console.log('Database path:', appSupportPath);
+    dbService = new DatabaseService(appSupportPath);
+    console.log('Database initialized successfully');
+  } catch (err) {
+    console.error('Failed to initialize database:', err);
+  }
 }
 
 function setupIpcHandlers() {

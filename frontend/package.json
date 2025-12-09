@@ -56,13 +56,8 @@
       "dist/**/*",
       "main.cjs",
       "preload.cjs",
-      "package.json"
-    ],
-    "extraFiles": [
-      {
-        "from": "../backend/db.cjs",
-        "to": "backend/db.cjs"
-      }
+      "package.json",
+      "backend/**/*"
     ],
     "asarUnpack": [
       "node_modules/better-sqlite3/**/*"

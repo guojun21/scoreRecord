@@ -40,3 +40,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     ipcRenderer.invoke('db:getImagePath', filename),
 });
 
+
+
+
+
