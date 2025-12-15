@@ -6,8 +6,8 @@
   "type": "module",
   "main": "main.cjs",
   "scripts": {
-    "dev": "concurrently \"npm run dev:vite\" \"wait-on tcp:5173 && npm run electron\"",
-    "dev:vite": "vite --port 5173 --strictPort",
+    "dev": "concurrently \"npm run dev:vite\" \"wait-on tcp:5174 && npm run electron\"",
+    "dev:vite": "vite --port 5174 --strictPort",
     "electron": "electron .",
     "build": "vite build",
     "pack": "npm run build && electron-builder",
@@ -17,7 +17,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "better-sqlite3": "^12.5.0",
+    "better-sqlite3": "^8.7.0",
     "gridstack": "^12.3.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

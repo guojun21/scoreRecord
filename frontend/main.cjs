@@ -7,8 +7,8 @@ if (app.isPackaged) {
   // 生产环境：从 app.asar 内部加载（backend/ 已包含在打包文件中）
   DatabaseService = require(path.join(__dirname, 'backend', 'db.cjs'));
 } else {
-  // 开发环境：从项目根目录加载
-  DatabaseService = require('../backend/db.cjs');
+  // 开发环境：从 frontend/backend/ 加载，确保能正确解析 frontend/node_modules
+  DatabaseService = require(path.join(__dirname, 'backend', 'db.cjs'));
 }
 
 let mainWindow;
@@ -29,7 +29,8 @@ function createWindow() {
   // Load the app
   const isDev = !app.isPackaged;
   if (isDev) {
-    mainWindow.loadURL('http://localhost:5173');
+    const devUrl = process.env.VITE_DEV_SERVER_URL || 'http://localhost:5174';
+    mainWindow.loadURL(devUrl);
     mainWindow.webContents.openDevTools();
   } else {
     const indexPath = path.join(__dirname, 'dist', 'index.html');
